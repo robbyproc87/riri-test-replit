@@ -1,0 +1,11 @@
+{
+  "name": "riri-test-replit",
+  "version": "1.0.0",
+  "description": "Riri test app for Replit platform evaluation",
+  "scripts": {
+    "start": "npx serve . -p 3000"
+  },
+  "dependencies": {
+    "serve": "^14.0.0"
+  }
+}

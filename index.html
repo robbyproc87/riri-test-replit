@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riri Test App — Replit</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 2rem; }
+    h1 { color: #38bdf8; }
+    .card { background: #1e293b; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; }
+    .status { color: #4ade80; font-weight: bold; }
+    pre { background: #0f172a; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>🤖 Riri Test Dashboard</h1>
+  <p>Platform: <strong>Replit</strong> | Built by: Riri (CTO agent)</p>
+  <div class="card">
+    <h2>API Status</h2>
+    <p class="status" id="status">Loading...</p>
+    <pre id="data">Fetching data...</pre>
+  </div>
+  <script>
+    fetch('https://api.github.com/repos/robbyproc87/riri-test-replit')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('status').textContent = '✅ API call successful';
+        document.getElementById('data').textContent = JSON.stringify({
+          name: d.name,
+          description: d.description,
+          stars: d.stargazers_count,
+          default_branch: d.default_branch,
+          created_at: d.created_at
+        }, null, 2);
+      })
+      .catch(e => {
+        document.getElementById('status').textContent = '❌ Error';
+        document.getElementById('data').textContent = e.message;
+      });
+  </script>
+</body>
+</html>
